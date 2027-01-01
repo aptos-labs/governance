@@ -99,23 +99,20 @@ describe("deployment config", () => {
     expect(root).toContain("VercelAnalytics");
   });
 
-  it("uses patched nitro and uuid versions for known GHSA advisories", () => {
+  it("uses patched nitro and avoids vulnerable uuid versions for known GHSA advisories", () => {
     const pkg = readJson("package.json") as {
       devDependencies: {nitro: string};
-      pnpm?: {overrides?: Record<string, string>};
     };
 
     // GHSA-5w89-w975-hf9q / GHSA-9phm-9p8f-hw5m: nitro < 3.0.260429-beta.
     // 260610 500'd SSR on Vite 8.2. 3.0.260903-beta is the current beta on Vite 8.3.
     expect(pkg.devDependencies.nitro).toBe("3.0.260903-beta");
 
-    // GHSA-w5hq-g745-h8pq: uuid < 11.1.1. 11.1.1 keeps CJS require()
-    // for @aptos-connect/web-transport; uuid 14 is ESM-only.
-    expect(pkg.pnpm?.overrides?.uuid).toBe("11.1.1");
-
     const lock = readFileSync(resolve(rootDir, "pnpm-lock.yaml"), "utf8");
     expect(lock).toMatch(/^ {2}nitro@3\.0\.260903-beta:/m);
-    expect(lock).toMatch(/^ {2}uuid@11\.1\.1:/m);
+    // GHSA-w5hq-g745-h8pq: uuid < 11.1.1. Wallet-adapter v10 removed the
+    // legacy @aptos-connect/* chain that depended on uuid; ensure no vulnerable
+    // uuid version is present in the lockfile.
     expect(lock).not.toMatch(/^ {2}uuid@(?:[0-9]\.|10\.|11\.0\.|11\.1\.0)/m);
   });
 });
