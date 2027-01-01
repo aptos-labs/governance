@@ -21,8 +21,8 @@
     "lint:fix": "biome check --write ."
   },
   "dependencies": {
-    "@aptos-labs/ts-sdk": "^8.0.2",
-    "@aptos-labs/wallet-adapter-react": "^8.3.3",
+    "@aptos-labs/ts-sdk": "^8.1.0",
+    "@aptos-labs/wallet-adapter-react": "^10.2.0",
     "@noble/hashes": "^2.4.0",
     "@tanstack/react-query": "^5.104.5",
     "@tanstack/react-router": "^1.170.45",
@@ -51,10 +51,5 @@
     "vite": "^8.3.4",
     "vitest": "^4.1.12"
   },
-  "packageManager": "pnpm@10.33.2",
-  "pnpm": {
-    "overrides": {
-      "uuid": "11.1.1"
-    }
-  }
+  "packageManager": "pnpm@10.33.2"
 }
